@@ -31,6 +31,8 @@
   - [StallGuard tuning](https://github.com/bdring/FluidNC/wiki/StallGuard-Tuning)
   - [Xmodem](https://github.com/bdring/FluidNC/wiki/XModem-file-upload)
   - [Roadmap](https://github.com/bdring/FluidNC/wiki/Roadmap----What-isn't-done)
+- Newbie Guides
+  - [Set Up FluidNC Using macOS](https://github.com/Longus/FluidNC/wiki/Set-Up-FluidNC-Using-macOS)
 - Support
   - [Discord Server](https://discord.gg/7uKg7RXwha)
   - [Requesting Help](https://github.com/bdring/FluidNC/wiki/Requesting-Help)
