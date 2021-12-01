@@ -1,0 +1,376 @@
+# FluidNC Motor Setup
+
+## Status
+
+This document is incomplete and evolving daily.
+
+ - [Standard Stepper](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#standard_stepper) (Includes external drivers)
+ - [StepStick](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#stepstick) (standard plug in modules) 
+    - DRV8825 
+    - A4988 
+    - [TB67S249FTG](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#tb67s249ftg-stepstick)
+ - Trinamic 
+    - [TMC2130](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#tmc_2130) 
+    - [TMC5160](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#spi-controlled-tmc2130-and-tmc5160)
+ - [Trinamic UART](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#uart-controlled)
+    - [TMC2209](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#tmc_2209)
+ - [RC Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#rc-servo)
+ - [Dynamixel Servo](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#dynamixel-servo)
+ - [Unipolar](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup/#unipolar-motors)
+
+# Common Settings
+
+## stepping:
+
+This is an important section for the motors. 
+
+- **engine:** This is the method the steps are generated in firmware. The supports types are **RMT**, **TIMED**, **I2SO_STATIC** and **I2SO_STREAM**. RMT only works with native ESP32 gpio pins. The I2S types only work with I2SO pins. TIMED is not very efficient and is typically not used.  All of your step pins must be compatible with the stepping/engine type you use.
+- **idle_ms:** If this value is 0-254, the disable pin signals will activated that many milliseconds after the the last step is completed. 255 means the motors will stay enabled. Most people would typically use 255. You can manually disable the motors with the $MD command.
+- **pulse_us:** This is the duration of the step pulse.
+- **dir_delay_us:** This is the delay needed between a direction change and a step pulse. Many drivers do not need a delay here.
+- **disable_delay_ms:** Some motors need a delay from when they are enabled to when they can take the first step.
+
+config file example
+
+```yaml
+stepping:
+  engine: I2S_static
+  idle_ms: 250
+  pulse_us: 2
+  dir_delay_us: 1
+  disable_delay_us: 0
+```
+
+## standard_stepper:
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/external_driver.png" width="300">
+
+- **step_pin**: Note: external some drivers require an inverted step pulse. You can invert the pulse by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
+- **direction_pin**: This is used to control the direction. You can invert the direction by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
+- **disable_pin**: This is used if your controller uses individual disable pins for each driver. Most basic controllers use a common disable pin for all drivers and that is set elsewhere in the config file. You can invert the direction by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
+
+Use this one for external drivers or when only step direction and enable are needed.
+
+example
+
+```yaml
+    motor0:
+      standard_stepper:
+        step_pin: I2SO.5
+        direction_pin: I2SO.4
+        disable_pin: gpio.16:low
+```
+
+See this page for [important information step pulse timing](https://github.com/bdring/FluidNC/wiki/External-Stepper-Motor-Drivers)
+
+## stepstick:
+
+- **step_pin**: Note: externla some drivers require an inverted step pulse. You can invert the pulse by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
+- **direction_pin**: This is used to control the direction. You can invert the direction by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
+- **disable_pin**: This is used if your controller uses individual disable pins for each driver. Most basic controllers use a common disable pin for all drivers and that is set elsewhere in the config file. You can invert the direction by changing the [active state attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes) (**:high** or **:low**)
+- **ms1_pin**: This is used to set a voltage to the MS1 pin of the stepstick driver socket. You should specify the active state. This is the state that the pin will be set to. This is typically used to set the microstepping level. Most basic controllers do not route this pin to the controller and use a jumper instead. Example **ms3: i2so.3:high**
+- **ms2_pin**: see above
+- **ms3_pin**: see above. Note: the 6 Pack controller does use this pin.
+- **reset_pin**: A pin on many stepstick controllers. This can be used to set an initial state. 
+
+example
+
+```yaml
+    motor0:
+      stepstick:
+        step_pin: I2SO.5
+        direction_pin: I2SO.4
+        disable_pin: gpio.16:low
+        ms1_pin: NO_PIN
+        ms2_pin: NO_PIN
+        ms3_pin: I2SO.6
+        reset_pin: NO_PIN
+```
+
+#### DRV8825 (Stepstick)
+
+#### A4988 (Stepstick)
+
+#### TB67S249FTG (Stepstick)
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/tb67s249ftg_wiring.png" width=500>
+
+Available at [Pololu](https://www.pololu.com/product/3096). 3.3V-5V Compatible.
+
+AGC is Automatic Gain Control (Like Trinamic Coolstep) This is typically the sleep pin on stepsticks. On the 6 Pack controller this can be controller via the TMC5160 jumper. Use the TMC5160 side to enable it. 
+
+
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/tb67s249ftg_jumpers.png" width=500>
+
+DMODE0 through DMODE2 are typically MS1 through MS3 on steps stick. These pins are more commonly connected to jumpers rather than the controller. 
+
+TB67S249FTG example config
+
+```yaml
+      stepstick:
+        step_pin: I2SO.5
+        direction_pin: I2SO.4
+        disable_pin: I2SO.7:low
+        ms1_pin: NO_PIN
+        ms2_pin: NO_PIN
+        ms3_pin: I2SO.6:high
+        reset_pin: NO_PIN
+```
+
+
+
+# Trinamic Drivers
+
+## SPI Controlled (TMC2130 and TMC5160)
+
+SPI controlled drivers use [SPI](https://en.wikipedia.org/wiki/Serial_Peripheral_Interface) (Serial Peripheral Interface) to directly control the features and modes of the driver. SPI has 2 modes, independent and daisy chain mode. This depends on how the SPI is wired on the controller.
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/SPI_normal.png" width="300"> daisy chain <img src="images/spi_daisy_chain.png" width="300">
+
+For independent mode each driver needs its own **cs:** pin. They do not use an **index:**, so each index should be set to -1.
+
+In daisy chain mode they all use the same **cs:** pin, but each requires it's own **index:**. The index is a number from 1 to how many drivers you have. The index indicates the position of the driver on the SPI daisy chain. You must set the index based on the PCB design and axis letter order.
+
+In a daisy chain arrangement, MOSI loops through all the motors, and then returns to the controller as MISO. To write to the second driver, you write to the first with the data for the second driver, then write dummy data to the first to push the first data to the second. Reading data has the same issue when you have to push the data through the drivers at the end of the chain. There the FluidNC needs to know about all drivers, even ones you are not using. You must define something for all drivers.
+
+## tmc_2130
+
+- **cs_pin:** Chip select pin. For independent mode each chip needs its own. For daisy chain mode, you should only define it on the motor with spi_index: 1
+- **spi_index:** For independent mode all must be -1 (default). For daisy chain mode they must be unique (see above). Start with index 1 and increment by 1 for the next motor. They need to be define in the order the chips are daisy chained together.
+- **r_sense_ohms:** This is the value of the current sense resistor used with the driver. This is needed to set the current. The values on plugin TMC2130 modules is usually 0.110 Ohm. For TMC5160 it is typically 0.075 Ohm.
+- **run_amps:** This value sets the driver's output current when the driver is outputing steps. This range is set by the r_sense resistor on the driver.
+- **hold_amps:** This value sets the driver's output current when the driver is not outputing steps.
+- **microsteps:** This sets the microstepping level. Valid values are 1,2,4,8,16,32,64,128 & 256
+- **stallguard:** See the TMC2130 datasheet regarding this.
+- **stallguard_debug:** This turns on debuging information that can help you tune stallguard. It should not be left on during normal use.
+- **toff_disable:** See the TMC2130 datasheet regarding this.
+- **toff_stealthchop:** See the TMC2130 datasheet regarding this.
+- **toff_coolstep:** See the TMC2130 datasheet regarding this.
+- **run_mode:** This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
+- **homing_mode:** This is the mode it runs in. Valid values are Coolstep, Stallguard, & StealthChop
+- **use_enable:** This uses the soft enable feature of the chip. The enable is sent to the chip via the SPI.
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/tmc2130_current.png" width="300">
+
+standard example
+
+```yaml
+  tmc_2130:
+    cs_pin: gpio.17
+    spi_index: -1
+    r_sense_ohms: 0.110
+    run_amps: 0.750
+    hold_amps: 0.250
+    microsteps: 32
+    stallguard: 0
+    stallguard_debug: false
+    toff_disable: 0
+    toff_stealthchop: 5
+    toff_coolstep: 3
+    run_mode: StealthChop
+    homing_mode: StealthChop
+    use_enable: false
+    step_pin: gpio.12
+    direction_pin: gpio.26
+    disable_pin: NO_PIN
+```
+
+daisy chain example
+```yaml
+  x:  
+    steps_per_mm: 800.000
+    max_rate_mm_min: 5000.000
+    acceleration_mm_per_sec2: 100.000
+    max_travel_mm: 300.000
+    soft_limits: false
+      tmc_2130:
+        cs_pin: gpio.17
+        spi_index: 1
+        r_sense_ohms: 0.110
+        run_amps: 0.750
+        hold_amps: 0.750
+        microsteps: 16
+        stallguard: 0
+        stallguard_debug: false
+        toff_disable: 0
+        toff_stealthchop: 5
+        toff_coolstep: 3
+        run_mode: CoolStep
+        homing_mode: CoolStep
+        use_enable: true
+        step_pin: gpio.12
+        direction_pin: gpio.14
+        disable_pin: NO_PIN
+
+  y:
+    steps_per_mm: 800.000
+    max_rate_mm_min: 5000.000
+    acceleration_mm_per_sec2: 100.000
+    max_travel_mm: 300.000
+    soft_limits: false
+    homing:
+      cycle: 2
+      positive_direction: false
+      mpos_mm: 150.000
+      feed_mm_per_min: 100.000
+      seek_mm_per_min: 200.000
+      debounce_ms: 500
+      seek_scaler: 1.100
+      feed_scaler: 1.100
+
+    motor0:
+      limit_neg_pin: NO_PIN
+      limit_pos_pin: NO_PIN
+      limit_all_pin: gpio.39
+      hard_limits: true
+      pulloff_mm: 1.000
+      tmc_2130:
+        spi_index: 2
+        r_sense_ohms: 0.110
+        run_amps: 0.750
+        hold_amps: 0.750
+        microsteps: 16
+        stallguard: 0
+        stallguard_debug: false
+        toff_disable: 0
+        toff_stealthchop: 5
+        toff_coolstep: 3
+        run_mode: CoolStep
+        homing_mode: CoolStep
+        use_enable: true
+        step_pin: gpio.27
+        direction_pin: gpio.26
+        disable_pin: NO_PIN
+
+```
+
+### tmc_5160
+
+```yaml
+  tmc_5160:
+    cs_pin: gpio.17
+    spi_index: -1
+    r_sense_ohms: 0.110
+    run_amps: 3.000
+    hold_amps: 0.750
+    microsteps: 32
+    stallguard: 0
+    stallguard_debug: false
+    toff_disable: 0
+    toff_stealthchop: 5
+    toff_coolstep: 3
+    run_mode: StealthChop
+    homing_mode: StealthChop
+    use_enable: false
+    step_pin: gpio.12
+    direction_pin: gpio.26
+    disable_pin: NO_PIN
+```
+
+Here is a chart for the current. Most modules use a 0.075Ohm resistor, so for those the maximum current is 3.1A
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/tmc5160_current.png" width="300">
+
+## UART Controlled
+
+## tmc_2209:
+
+TMC2209 drivers need a step_pin and a direction_pin. They can either use an disable_pin: or enable via UART with a `use_enable: true` in the config file. 
+
+You must define pins for the uart, but under the first motor.
+
+```yaml
+  x:
+    steps_per_mm: 800.000
+    max_rate_mm_per_min: 5000.000
+    acceleration_mm_per_sec2: 100.000
+    max_travel_mm: 300.000
+    soft_limits: false
+    homing:
+      cycle: 1
+      positive_direction: false
+      mpos_mm: 150.000
+      feed_mm_per_min: 100.000
+      seek_mm_per_min: 200.000
+      debounce_ms: 500
+      seek_scaler: 1.100
+      feed_scaler: 1.100
+
+    motor0:
+      limit_neg_pin: NO_PIN
+      limit_pos_pin: gpio.35
+      limit_all_pin: NO_PIN
+      hard_limits: false
+      pulloff_mm: 1.000
+      tmc_2209:
+        uart:
+          txd_pin: gpio.21
+          rxd_pin: gpio.22
+          rts_pin: NO_PIN
+          cts_pin: NO_PIN
+          baud: 115200
+          mode: 8N1
+
+        r_sense_ohms: 0.110
+        run_amps: 0.500
+        hold_amps: 0.500
+        microsteps: 16
+        stallguard: 0
+        stallguard_debug: false
+        toff_disable: 0
+        toff_stealthchop: 5
+        toff_coolstep: 3
+        run_mode: StealthChop
+        homing_mode: StealthChop
+        use_enable: false
+        step_pin: gpio.26
+        direction_pin: gpio.27
+        disable_pin: NO_PIN
+```
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/tmc2209_current.png" width="450">
+
+## RC Servo
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/servo-samples.jpg" width="300">
+
+RC Servos have an internal control system that allows them to move to a specific location based on a PWM signal. There are analog and digital versions of these. They both use the same PWM input, but the digital ones use a more advanced control system. They use the width of the pulse to determine where to move. One end of the travel usually uses a 1ms pulse width and the other end uses a 2ms pulse width. There is no standard on the rotation range of motion and many can use a slightly wider pulse width range. If the PWM signal is removed the servo can often be turned by hand.
+
+The PWM frequency for analog servos is typically 50Hz. If you increase that it changes the control loop and could overheat the servo. Digital servos can use a higher frequency, but typically never higher than 200 Hz.
+
+FluidNC creates a virtual stepper motor for the axis. You give it the same motion parameters for speed, acceleration, etc. The servo will try to try map its range to the max_travel of the axis. If your servo is not rotating the correct direction with respect to the virtual axis, you can swap the min_pulse_us/max_pulse_us key values.
+
+Like a normal axis, they operate in machine space. You can still place a work zero wherever you like. Soft limits can be used. Homing works a little differently. They do not use switches because they always know where they are. If you put them on a homing cycle, they will immediately move to the end of travel in the direction in the direction specified in the homing: section. To give them enough time to get there. A time of **max_travel: / speed:** will be given.
+
+**Config file keys**
+ - **output_pin:** This is the output pin for the PWM signal
+ - **pwm_hz:** This is the frequency for the PWM in Hz (default 50)
+ - **min_pulse_us:** This is the pulse length at the lower end of the axis travel in microseconds (default 1000). 
+ - **max_pulse_us:** This is the pulse length at the upper end of the axis travel in microseconds (default 2000). 
+
+example
+```yaml
+    rc_servo:
+      pwm_hz: 50
+      output_pin: gpio.27
+      min_pulse_us: 1000
+      max_pulse_us: 2000
+```
+example with rotation reversed
+```yaml
+    rc_servo:
+      pwm_hz: 60
+      output_pin: gpio.27
+      min_pulse_us: 2000
+      max_pulse_us: 1000
+```
+
+**RC Servo Tuning**:
+
+All servos have their own speed and acceleration. If you use faster motion values for the virtual axis than the servo can handle, it will not be able to follow accurately. FluidNC will not be able to detect this. You must experiment with values until you get the performance you like. The steps_per_mm key is used for the virtual axis. Most servos will only have 200-1000 units of accuracy across the entire range of motion. Double that higher end number and divide by the max_travel for the axis. Example: For a max_travel or 10mm, set you steps_per_mm to (2 * 1000 / 10) = 200 steps_per_mm.
+
+## Dynamixel Servo
+
+## Unipolar Motors
+

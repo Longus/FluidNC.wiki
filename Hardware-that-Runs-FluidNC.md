@@ -1,0 +1,160 @@
+### Overview
+
+Here is some hardware that runs FluidNC. Some is open source and some is available for purchase.
+
+If you would like to add to this list, please let me know via an [issue](https://github.com/bdring/FluidNC/issues).
+ 
+***
+### 6 Pack Universal Controller
+
+- **Open Source:** [Yes](https://github.com/bdring/6-Pack_CNC_Controller)
+- **Project Supporter:** Yes
+- **For Sale:** [Yes](https://www.tindie.com/products/33366583/6-pack-universal-cnc-controller/)
+- **Description:** This uses plug in modules to support multiple spindles, motor drivers and accessories.
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/6_Pack.png" width="500">
+
+***
+
+### TMC2209 4 Axis Controller
+
+- **Open Source:** [Yes](https://github.com/bdring/TMC2209_4x_DK)
+- **Project Supporter:** Yes
+- **For Sale:** Not currently
+- **Description:** This uses plug in modules to support multiple spindles, motor drivers and accessories.
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/4x_2209.png" width="500">
+
+
+***
+
+### 4 Axis SPI Daisy Chain Controller
+
+- **Open Source:** [Yes](https://github.com/bdring/4_Axis_SPI_CNC)
+- **Project Supporter:** Yes
+- **For Sale:** Not currently
+- **Description:** 4 Axis controller for Trinamic SPI drivers
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/4x_SPI_Controller.png" width="500">
+
+***
+
+### TMC2209 Pen/Laser Controller 
+
+- **Open Source:** [Yes](https://github.com/bdring/TMC2209_Pen_Laser)
+- **Project Supporter:** Yes
+- **For Sale:** Not currently
+- **Description:** Designed for low cost pen machines and lasers.
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/TMC2209_Laser.png" width="500">
+
+***
+
+### TMC2130 Pen/Laser Controller
+
+- **Open Source:** [Yes](https://github.com/bdring/Grbl_ESP32_TMC2130_Plotter_Controller)
+- **Project Supporter:** Yes
+- **For Sale:** Not currently
+- **Description:** Designed for low cost pen machines and lasers.
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/20200321_144747.png" width="500">
+
+***
+
+### Fysetc E4
+
+- **Open Source:**No
+- **Project Supporter:** No
+- **For Sale:** AliExpress
+- **Description:** 4 Axis TMC2209
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/fysetc_e4.png" width="500">
+
+***
+
+### Makerbase MKS DLC32
+
+- **Open Source:** Unknown
+- **Project Supporter:** No
+- **For Sale:** Ali Express
+- **Description:**
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/makerbase_mks_dlc32.png" width="500">
+
+***
+
+### xPro V5
+
+- **Open Source:** No
+- **Project Supporter:** No
+- **For Sale:** Yes
+- **Description:** 4 Axis TMC5160 controller
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/xPro_v5.png" width="500">
+
+***
+
+### Gecko Blaster
+
+- **Open Source:** [Yes](https://github.com/MitchBradley/GeckoBlaster)
+- **Project Supporter:** Yes
+- **For Sale:** No
+- **Description:** Easiest way to use a Gecko G540 controller
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/parallel_port2.png" width="500">
+
+***
+
+### Parallel Port Adapter
+
+- **Open Source:** TBD
+- **Project Supporter:** No
+- **For Sale:** Unknown
+- **Description:** Allows the use of CNC hardware that has a parallel port input, like the Gecko G540
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/parallel_port1_clipped_rev_2.png" width="500">
+
+***
+
+### Nighthawk CNC
+
+- **Open Source:** No
+- **Project Supporter:** No
+- **For Sale:** Yes
+- **Description:**:
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/nighthawk.png" width="500">
+
+***
+
+### Controller
+
+- **Open Source:** Unknown
+- **Project Supporter:** No
+- **For Sale:** UnKnown
+- **Description:**:
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/ESP32BoardJens.png" width="500">
+
+***
+
+### Controller
+
+- **Open Source:** Unknown
+- **Project Supporter:** No
+- **For Sale:** 
+- **Description:**: 
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/ae_1635582226108_clipped_rev_1.png" width="500">
+
+***
+
+### ESP32 Ramps Adapter
+
+- **Open Source:** Unknown
+- **Project Supporter:** No
+- **For Sale:** Unknown
+- **Description:** Allows use of a RAMPS Shield
+
+<img src="https://github.com/bdring/FluidNC/wiki/images/hardware/ramps.png" width="500">
+
