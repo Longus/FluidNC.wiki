@@ -10,12 +10,15 @@
   - Click on the fluidnc-v.X.X.X.zip file, (v.X.X.X is the version) to download it (I used 'fludidnc-v3.2.6').
   - Unzip it in a folder on the Desktop of your computer (this avoids problems with long paths or ones containing spaces)
 
+~~~
+211202_1626: this appears to no longer be necessary in v3.2.6
 ### Get the index.html.gz file
   This file provides the web interface.
   - Download the zipped file from [here](https://github.com/luc-github/ESP3D-WEBUI/releases) (the link downloads a file named 'ESP3D-WEBUI-2.1.zip')
   - unzip
   - When you later connect to the ESP32, you will be asked for the file '/ESP3D-WEBUI-2.1/languages/en/index.html.gz' (this is English only, and smaller in size to conserve memory, but you may want to choose a different file)
   - You will find it useful to make this file readily available as it probably will be needed in the future
+~~~
 
 ### Get and Install the Silicon Labs Driver
   This is required in order to establish a serial connection from a Mac to the ESP32. It installed a serial port '/dev/cu.SLAB_USBtoUART', make a note of the path and name for future use.
@@ -186,6 +189,8 @@
     ```
   - For more commands, see [FluidNC Commands and Settings](https://github.com/bdring/FluidNC/wiki/FluidNC-Commands-and-Settings)
 
+~~~
+211202_1626: this appears to no longer be necessary in v3.2.6
 ### Login to your ESP32 via Wifi and upload index.html.gz
   - In 'Firefox' enter the location 192.168.0.44
     - The first window displayed reads "File index.html.gz is missing, please upload it".
@@ -194,6 +199,7 @@
     - Click the [Upload] button.
     - Click the [Go to interface] button, the 'ESP3D for FluidNC' interface should now be shown
       - <img width="737" alt="211201_145332 Screen Shot" src="https://user-images.githubusercontent.com/7087942/144327495-a3a3697c-2434-4f60-bbf8-a11cb991604e.png">
+~~~
 
 ### Make a Configuration Dump
   - In a browser, connect to 'ESP3D for FluidNC'
