@@ -47,6 +47,7 @@ Otherwise you need to install it. If you already have `brew` enter `brew install
     [MSG: Mode=AP:SSDI=FluidNC:IP=192.168.0.1:MAC=78-E3-6D-18-4F-C9Mode=AP:SSDI=FluidNC:IP=192.168.0.1:MAC=78-E3-6D-18-4F-C9]
     ok
     ```
+If you don't see the command you are typing, or if it is repeated, try 'ctrl-t' then 'ctrl-e'. See [Serial Terminals](https://github.com/bdring/FluidNC/wiki/Serial-Terminals) for more.
 
 You can launch fluidterm at a later date by using `cd /Users/your_username/Desktop/fluidnc-vX.X.X-macos/fluidterm` then `python3 fluidterm.py`
 
