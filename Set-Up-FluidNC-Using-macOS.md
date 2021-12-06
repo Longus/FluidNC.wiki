@@ -1,6 +1,6 @@
-### This process worked for me in late November 2021 using this:
+### This process worked for me in early December 2021 using this:
   - Mid 2012 MacBook Pro running macOS 10.14.6
-  - ESP32-D0WDQ6 (revision 1) Dev Module from [amazon](https://www.amazon.com/Teyleten-Robot-ESP-WROOM-32-Development-Microcontroller/dp/B09J93J1SV) (this apparently is an older chip, but was available, and the price/shipping seemed good and my needs modest)
+  - ESP-WROOM-32 Dev Module from amazon [ESP32-D0WDQ6 (revision 1)](https://www.amazon.com/Teyleten-Robot-ESP-WROOM-32-Development-Microcontroller/dp/B09J93J1SV) (this apparently is an older chip, but was available, and the price/shipping seemed good and my needs modest)
   - 'fluidnc-v3.2.6', installing for English only (I would advise avoiding 3.2.5 as it didn’t work for me)
 
 ### Get the FluidNC software
@@ -10,15 +10,6 @@
   - Click on the fluidnc-v.X.X.X.zip file, (v.X.X.X is the version) to download it (I used 'fludidnc-v3.2.6').
   - Unzip it in a folder on the Desktop of your computer (this avoids problems with long paths or ones containing spaces)
 
-~~~
-211202_1626: this appears to no longer be necessary in v3.2.6
-### Get the index.html.gz file
-  This file provides the web interface.
-  - Download the zipped file from [here](https://github.com/luc-github/ESP3D-WEBUI/releases) (the link downloads a file named 'ESP3D-WEBUI-2.1.zip')
-  - unzip
-  - When you later connect to the ESP32, you will be asked for the file '/ESP3D-WEBUI-2.1/languages/en/index.html.gz' (this is English only, and smaller in size to conserve memory, but you may want to choose a different file)
-  - You will find it useful to make this file readily available as it probably will be needed in the future
-~~~
 
 ### Get and Install the Silicon Labs Driver
   This is required in order to establish a serial connection from a Mac to the ESP32. It installed a serial port '/dev/cu.SLAB_USBtoUART', make a note of the path and name for future use.
@@ -29,46 +20,27 @@
     - <img width="600" alt="SilLabs3" src="https://user-images.githubusercontent.com/7087942/144320455-aa07a39c-b2da-4582-9392-3d368ab3a942.png">
     - <img width="600" alt="SilLabs4" src="https://user-images.githubusercontent.com/7087942/144320464-dd1223cc-fb91-4eaf-8ecd-67c6946b15e8.png">
 
-﻿### Hardware Setup
-  - install the esp32 in a breadboard (not absolutely necessary)
-  - It is best to disconnect all other USB/Serial devices from the computer while installing, because the installer will attempt to connect to each one
-  - connect ESP32 to Macbook Pro via USB cable
+### Confirm Python3 is Available
+
+In 'Terminal.app' enter `python3 --version`, if you get a response like `Python 3.7.4` you are good.
+
+Otherwise you need to install it. If you already have `brew` enter `brew install python3`. To install `brew`, see https://docs.brew.sh/
+
+### Hardware Setup
+
+  - It is best to disconnect all other USB/Serial devices from the computer while installing, because the installer will attempt to connect to each one and wait for it to possibly respond
+  - connect the ESP32 to the Macbook Pro via USB cable
 
 ### Install the FluidNC firmware
-  - in 'Terminal.app' `cd` to the location of WiFi installer for FluidNC: `cd /Users/your_username/Desktop/fluidnc-v3.2.6/wifi/`
-    You must do this, as the current script is calling 'esptool', and expects it to be up one directory, then in the folder 'macos'. If you are in any other directory the script fails. The firmware is compiled in different ways depending on the wireless options you want. Bluetooth and WiFi both use code space and a little extra power. Most users would choose WiFi or BT. I used WiFi.
 
-  - hold down the 'io0' button (next to the usb port) and in 'Terminal.app' run `/Users/your_username/Desktop/fluidnc-v3.2.6/wifi/install-macos.sh`
-    This will try each of your available ports (I had 3) and when it finds the ESP32 it will install the firmware, ending thusly:
-    ~~~
-    Wrote 3072 bytes (129 compressed) at 0x00008000 in 0.1 seconds (effective 279.4 kbit/s)...
-    Hash of data verified.
+  - in 'Terminal.app' `cd` to the location of WiFi installer for FluidNC: `cd /Users/your_username/Desktop/fluidnc-vX.X.X-macos`
+    You must do this, as the script is calling 'esptool', and expects it to be in the same directory as the script. If you are in any other directory the script fails. The firmware is compiled in different ways depending on the wireless options you want. Bluetooth and WiFi both use code space and a little extra power. Most users would choose WiFi over BT. I used WiFi.
 
-    Leaving...
-    Hard resetting via RTS pin...
-    ~~~
+  - hold down the 'io0' button on the ESP32 (next to the usb port), and in 'Terminal.app' run `/Users/your_username/Desktop/fluidnc-vX.X.X-macos/install-wifi.sh` (I couldn't get it to run unless I used the full path)
+    This will try each of your available ports (I had 3) and when it finds the ESP32 it will install the firmware, and then launch the serial terminal script 'fluidterm.py'. fluidterm needs to know what port to connect to, mine looked like `'tty.SLAB_USBtoUART'`
 
-
-### Install UGP and Connect to the ESP32
-  - Downloaded [Universal Gcode Platform](https://winder.github.io/ugs_website/download/) (this will provide a Console to send commands to the ESP32)
-  - 211128_1650: Launch 'Universal Gcode Platform', set the 'Port:' to 'tty.SLAB_USBtoUART', and click the connect icon (looks like electrical connection that is not plugged in)
-    ```
-    **** Connected to tty.SLAB_USBtoUART @ 115200 baud ****
-    [Reset]
-    Grbl 3.2 [FluidNC v3.2.5 (wifi) '$' for help]
-    >>> $$
-    $$
-    $10 = 1    (Status report options, mask)
-    ok
-    >>> $G
-    $G
-    [GC:G0 G54 G17 G21 G90 G94 M5 M9 T0 F0 S0]
-    ok
-    ```
   - Send command '$I' to get general information.
     ```
-    >>> $I
-    $I
     [VER:3.2 FluidNC v3.2.5:]
     [OPT:PHS]
     [MSG: Machine: Default (Test Drive)]
@@ -76,11 +48,14 @@
     ok
     ```
 
+You can launch fluidterm at a later date by using `cd /Users/your_username/Desktop/fluidnc-vX.X.X-macos/fluidterm` then `python3 fluidterm.py`
+
+
 ### Setup the ESP32 to join your WiFi network
-  - Send command '$Sta' to get all the network settings
+  In fluidterm:
+
+  - Send command `$Sta` to get all the network settings
     ```
-    >>> $Sta
-    $Sta
     $Report/Status=1
     $Sta/SSID=
     $Sta/Password=******
@@ -90,43 +65,43 @@
     $Sta/Netmask=0.0.0.0
     ok
     ```
-  - Send command '$Sta/SSID=name_of_your_wifi_network' to set the network name you want to join
+  - Send command `$Sta/SSID=name_of_your_wifi_network` to set the network name you want to join
     ```
     >>> $Sta/SSID=name_of_your_wifi_network
     $Sta/SSID=name_of_your_wifi_network
     ok
     ```
-  - Send command '$Sta/Password=your_wifi_password' to set the password (this will not be available to read from the ESP32)
+  - Send command `$Sta/Password=your_wifi_password` to set the password (this will not be available to read from the ESP32)
     ```
     >>> $Sta/Password=your_wifi_password
     $Sta/Password=your_wifi_password
     ok
     ```
-  - To use a fixed IP address, send the command '$Sta/IPMode=Static' to set IP address type to fixed.
+  - To use a fixed IP address, send the command `$Sta/IPMode=Static` to set IP address type to fixed.
     ```
     >>> $Sta/IPMode=Static
     $Sta/IPMode=Static
     ok
     ```
-  - Send command '$Sta/IP=192.168.0.44' to set the IP address.
+  - Send command `$Sta/IP=192.168.0.44` to set the IP address.
     ```
     >>> $Sta/IP=192.168.0.44
     $Sta/IP=192.168.0.44
     ok
     ```
-  - Send command '$Sta/Gateway=192.168.0.2' to set the IP address of your 'Router'.
+  - Send command `$Sta/Gateway=192.168.0.2` to set the IP address of your 'Router'.
     ```
     >>> $Sta/Gateway=192.168.0.2
     $Sta/Gateway=192.168.0.2
     ok
     ```
-  - Send command '$Sta/Netmask=255.255.255.0' to set the 'Subnet Mask'.
+  - Send command `$Sta/Netmask=255.255.255.0` to set the 'Subnet Mask'.
     ```
     >>> $Sta/Netmask=255.255.255.0
     $Sta/Netmask=255.255.255.0
     ok
     ```
-  - Send command '$Sta' to see all the settings.
+  - Send command `$Sta` to see all the settings.
     ```
     >>> $Sta
     $Sta
@@ -139,10 +114,9 @@
     $Sta/Netmask=255.255.255.0
     ok
     ```
-  - Send command '$Bye=RESTART' to restart the ESP32.
+  - Send command `$Bye` to restart the ESP32.
     ```
-    >>> $Bye=RESTART
-    $Bye=RESTART
+    >>> $Bye
     [MSG:INFO: Restarting]
     ok
     ets Jun  8 2016 00:22:57
@@ -189,30 +163,20 @@
     ```
   - For more commands, see [FluidNC Commands and Settings](https://github.com/bdring/FluidNC/wiki/FluidNC-Commands-and-Settings)
 
-~~~
-211202_1626: this appears to no longer be necessary in v3.2.6
-### Login to your ESP32 via Wifi and upload index.html.gz
-  - In 'Firefox' enter the location 192.168.0.44
-    - The first window displayed reads "File index.html.gz is missing, please upload it".
-      - <img width="600" alt="211201_1509 Screen Shot" src="https://user-images.githubusercontent.com/7087942/144328912-164cb4a1-ba91-401f-b2ea-d62b5d56ff9f.png">
-    -  Click the [Choose Files] button in the section 'Flash Filesystem', and drag the 'index.html.gz' into the dialog window or navigate to the file
-    - Click the [Upload] button.
-    - Click the [Go to interface] button, the 'ESP3D for FluidNC' interface should now be shown
-      - <img width="737" alt="211201_145332 Screen Shot" src="https://user-images.githubusercontent.com/7087942/144327495-a3a3697c-2434-4f60-bbf8-a11cb991604e.png">
-~~~
+
 
 ### Make a Configuration Dump
-  - In a browser, connect to 'ESP3D for FluidNC'
+  - In a browser, connect to the webUI either with IP address or 'fluidnc.local'
   - in the 'Commands' section
     - enter `$CD` to get a configuration dump
     - enter `$CD=211130_1745.yaml` to save a configuration file with the default settings to a file named '211130_1745.yaml' (I use date and time for the name to keep track of the changes)
   - In the 'FluidNC' tab
     - Click the green button, which will display 'FluidNC Local Filesystem'
-    - Click on the configuration file and it will open with your selected app, or save the file, depending on your browser settings
+    - Click on the configuration file you just created and it will open with your configured app, or save the file, depending on your browser settings
     - You can also upload files here by choosing them with the [Upload files] button
 
 ### Install a settings file
-  - In 'ESP3D for FluidNC' browser window, 'Commands' section
+  - In the webUI browser window, 'Commands' section
     - Enter `$Config/Filename=211130_1745.yaml` to make the file the active configuration (you can also do this in a more graphical manor in the 'FluidNC' tab).
     - Confirm it was set with `$Config/Filename`
 
