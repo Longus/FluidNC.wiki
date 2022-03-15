@@ -20,9 +20,10 @@
 			- [positive_direction:](#user-content-positive_direction)
 			- [mpos_mm:](#user-content-mpos_mm)
 			- [seek_mm_per_min:](#user-content-seek_mm_per_min)
-			- [settle_ms:](#user-content-settle_ms)
 			- [seek_scaler:](#user-content-seek_scaler)
+			- [feed_mm_per_min:](#user-content-feed_mm_per_min)
 			- [feed_scaler:](#user-content-feed_scaler)
+			- [settle_ms:](#user-content-settle_ms)
 		- [motor[0|1]:](#user-content-motor01)
 			- [limit_neg_pin:](#user-content-limit_neg_pin)
 			- [limit_pos_pin:](#user-content-limit_pos_pin)
@@ -38,10 +39,27 @@
 				- [ms3_pin:](#user-content-ms3_pin)
 				- [reset_pin:](#user-content-reset_pin)
 - [spi:](#user-content-spi)
+	- [**cs_pin**](#user-content-cs_pin)
+	- [**card_detect_pin**](#user-content-card_detect_pin)
 - [sdcard:](#user-content-sdcard)
+	- [**cs_pin:**](#user-content-cs_pin)
+	- [**card_detect_pin:**](#user-content-card_detect_pin)
 - [coolant:](#user-content-coolant)
+	- [**flood_pin:**](#user-content-flood_pin)
+	- [**mist_pin:**](#user-content-mist_pin)
 - [probe:](#user-content-probe)
-- [PWM:](#user-content-PWM)
+	- [**probe_pin:**](#user-content-probe_pin)
+- [PWM:](#user-content-pwm)
+	- [**pwm_hz:**](#user-content-pwm_hz)
+	- [**output_pin:**](#user-content-output_pin)
+	- [**enable_pin:**](#user-content-enable_pin)
+	- [**direction_pin:**](#user-content-direction_pin)
+	- [**disable_with_s0:**](#user-content-disable_with_s0)
+	- [**s0_with_disable:**](#user-content-s0_with_disable)
+	- [**spinup_ms:**](#user-content-spinup_ms)
+	- [**spindown_ms:**](#user-content-spindown_ms)
+	- [**tool_num:**](#user-content-tool_num)
+	- [**speed_map:**](#user-content-speed_map)
 
 
 
@@ -111,9 +129,37 @@ Details: ✪
 
 - **[x|y|z|a|b|c]:**<a id="user-content-xyzabc">
 
- 	- **homing:**<a id="user-content-✪">  
+	- [**steps_per_mm:**]<a id="user-content-steps_per_mm">
+		Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
+		Range: ✪  
+		Default: ✪  
+		Interactions: ✪  
+		Details: ✪
 
-		- **cycle:**<a id="user-content-✪">  
+	- [**max_rate_mm_per_min:**]<a id="user-content-max_rate_mm_per_min">
+		Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
+		Range: ✪  
+		Default: ✪  
+		Interactions: ✪  
+		Details: ✪
+
+	- [**acceleration_mm_per_sec2:**]<a id="user-content-acceleration_mm_per_sec2">
+		Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
+		Range: ✪  
+		Default: ✪  
+		Interactions: ✪  
+		Details: ✪
+
+	- [**max_travel_mm:**]<a id="user-content-max_travel_mm">
+		Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
+		Range: ✪  
+		Default: ✪  
+		Interactions: ✪  
+		Details: ✪
+
+	- **homing:**<a id="user-content-homing">  
+
+		- **cycle:**<a id="user-content-cycle">  
 			Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-cycle)  
 			Range: -1 to 6  
 			Default: `-1`  
@@ -192,21 +238,69 @@ Details: ✪
 			Details: Used when you have 2 limit switches, one at each end of travel, wired to one input pin.  
 			The drawback to this configuration is that if a limit switch is activated before homing, the controller does not know at which end of travel the activated limit switch is located. Since it could be either end, it cannot know which direction is appropriate, so it cannot pull off. You must do pull off manually.  
 
-		- **hard_limits**  
+		- **hard_limits**<a id="user-content-hard_limits">  
 			Type: Boolean  
 			Default: false  
 			Details: Enables the use of limit switches to stop the motor when you get to the end of travel. It only works if you have a limit switch at each end. When a limit switch is touched, motion is stopped in a rapid uncontrolled manner, an alarm is given, accurate position is lost, and you must re-home.  
 			Since they are controlled by limit switches this is defined at the same level as the limit switches, in the `axes/[x|y|z|a|b|c]/motor[0|1]` section.
 
-		- **pulloff_mm**  
+		- **pulloff_mm**<a id="user-content-pulloff_mm">  
 			Type: Float  
 			Range: ✪  
 			Default: 1.000  
 			Details: Sets how many millimeters the motor will back off of the limit switch after touching. If you have a 2 motor ganged axis and your limit switches are not accurately aligned, you can give each axis a slightly different value.
 
-		stepstick:
-		direction_pin:
-		step_pin:
+		- **stepstick:**<a id="user-content-stepstick">  
+
+			- **step_pin:**<a id="user-content-step_pin">  
+				Type: ✪  
+				Range: ✪  
+				Default: ✪  
+				Interactions: ✪  
+				Details: ✪
+
+			- **direction_pin:**<a id="user-content-direction_pin">  
+				Type: ✪  
+				Range: ✪  
+				Default: ✪  
+				Interactions: ✪  
+				Details: ✪
+
+			- **disable_pin:**<a id="user-content-disable_pin">  
+				Type: ✪  
+				Range: ✪  
+				Default: ✪  
+				Interactions: ✪  
+				Details: ✪
+
+			- **ms1_pin:**<a id="user-content-ms1_pin">  
+				Type: ✪  
+				Range: ✪  
+				Default: ✪  
+				Interactions: ✪  
+				Details: ✪
+
+			- **ms2_pin:**<a id="user-content-ms2_pin">  
+				Type: ✪  
+				Range: ✪  
+				Default: ✪  
+				Interactions: ✪  
+				Details: ✪
+
+			- **ms3_pin:**<a id="user-content-ms3_pin">  
+				Type: ✪  
+				Range: ✪  
+				Default: ✪  
+				Interactions: ✪  
+				Details: ✪
+
+			- **reset_pin:**<a id="user-content-reset_pin">  
+				Type: ✪  
+				Range: ✪  
+				Default: ✪  
+				Interactions: ✪  
+				Details: ✪
+
 
 ### spi:
 - **miso_pin:**
@@ -232,24 +326,116 @@ Details: ✪
 
 
 ### sdcard:
-  cs_pin: gpio.5
-  card_detect_pin: NO_PIN
+
+- **cs_pin:**<a id="user-content-cs_pin">  
+	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
+	Range: ✪  
+	Default: ✪  
+	Interactions: ✪  
+	Details: ✪
+
+- **card_detect_pin:**<a id="user-content-card_detect_pin">  
+	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
+	Range: ✪  
+	Default: ✪  
+	Interactions: ✪  
+	Details: ✪
+
 
 ### coolant:
-  flood_pin: gpio.25:high
-  mist_pin:  gpio.21:low
+
+- **flood_pin:**<a id="user-content-flood_pin">  
+	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
+	Range: ✪  
+	Default: ✪  
+	Interactions: ✪  
+	Details: ✪
+
+- **mist_pin:**<a id="user-content-mist_pin">  
+	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
+	Range: ✪  
+	Default: ✪  
+	Interactions: ✪  
+	Details: ✪
+
 
 ### probe:
-  pin: gpio.32:low:pu
+
+- **probe_pin:**<a id="user-content-probe_pin">  
+	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
+	Range: ✪  
+	Default: ✪  
+	Interactions: ✪  
+	Details: ✪
+
 
 ### PWM:
-  pwm_hz: 5000
-  output_pin: gpio.2:low
-  enable_pin: gpio.22
-  direction_pin: NO_PIN
-  disable_with_s0: false
-  s0_with_disable: true
-  spinup_ms: 0
-  spindown_ms: 0
-  tool_num: 0
-  speed_map: 0=0% 10000=100%
+- **pwm_hz:**<a id="user-content-pwm_hz">  
+	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
+	Range: ✪  
+	Default: ✪  
+	Interactions: ✪  
+	Details: ✪
+
+- **output_pin:**<a id="user-content-output_pin">  
+	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
+	Range: ✪  
+	Default: ✪  
+	Interactions: ✪  
+	Details: ✪
+
+- **enable_pin:**<a id="user-content-enable_pin">  
+	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
+	Range: ✪  
+	Default: ✪  
+	Interactions: ✪  
+	Details: ✪
+
+- **direction_pin:**<a id="user-content-direction_pin">  
+	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
+	Range: ✪  
+	Default: ✪  
+	Interactions: ✪  
+	Details: ✪
+
+- **disable_with_s0:**<a id="user-content-disable_with_s0">  
+	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
+	Range: ✪  
+	Default: ✪  
+	Interactions: ✪  
+	Details: ✪
+
+- **s0_with_disable:**<a id="user-content-s0_with_disable">  
+	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
+	Range: ✪  
+	Default: ✪  
+	Interactions: ✪  
+	Details: ✪
+
+- **spinup_ms:**<a id="user-content-spinup_ms">  
+	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
+	Range: ✪  
+	Default: ✪  
+	Interactions: ✪  
+	Details: ✪
+
+- **spindown_ms:**<a id="user-content-spindown_ms">  
+	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
+	Range: ✪  
+	Default: ✪  
+	Interactions: ✪  
+	Details: ✪
+
+- **tool_num:**<a id="user-content-tool_num">  
+	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
+	Range: ✪  
+	Default: ✪  
+	Interactions: ✪  
+	Details: ✪
+
+- **speed_map:**<a id="user-content-speed_map">  
+	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
+	Range: ✪  
+	Default: ✪  
+	Interactions: ✪  
+	Details: ✪
