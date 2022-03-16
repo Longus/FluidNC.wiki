@@ -158,7 +158,7 @@ Details: ✪
 		Interactions: ✪  
 		Details: ✪
 
-	- <a id="user-content-homing">**homing:**  
+	- <a id="user-content-homing">**homing:** (see [FluidNC Limit Switch and Homing Setup](https://github.com/longus/FluidNC/wiki/FluidNC-Homing))  
 
 		- <a id="user-content-cycle">**cycle:**  
 			Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-cycle)  
