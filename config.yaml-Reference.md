@@ -25,13 +25,17 @@
 			- [feed_mm_per_min:](#user-content-feed_mm_per_min)
 			- [feed_scaler:](#user-content-feed_scaler)
 			- [settle_ms:](#user-content-settle_ms)
-		- [motor[0|1]:](#user-content-motor01)
+		- [motor[0|1]:](#user-content-motor01) 
 			- [limit_neg_pin:](#user-content-limit_neg_pin)
 			- [limit_pos_pin:](#user-content-limit_pos_pin)
 			- [limit_all_pin:](#user-content-limit_all_pin)
 			- [hard_limits:](#user-content-hard_limits)
 			- [pulloff_mm:](#user-content-pulloff_mm)
-			- [stepstick:](#user-content-stepstick)
+			- *[Stepping Option 1]* [standard_stepper:](#user-content-stepstick)
+				- [step_pin:](#user-content-step_pin)
+				- [direction_pin:](#user-content-direction_pin)
+				- [disable_pin:](#user-content-disable_pin)
+			- *[Stepping Option 2]* [stepstick:](#user-content-stepstick)
 				- [step_pin:](#user-content-step_pin)
 				- [direction_pin:](#user-content-direction_pin)
 				- [disable_pin:](#user-content-disable_pin)
@@ -39,6 +43,38 @@
 				- [ms2_pin:](#user-content-ms2_pin)
 				- [ms3_pin:](#user-content-ms3_pin)
 				- [reset_pin:](#user-content-reset_pin)
+			- *[Stepping Option 3]* [Trinamic:](#user-content-stepstick)
+				- [cs_pin:](#)
+				- [spi_index:](#)
+				- [r_sense_ohms:](#)
+				- [run_amps:](#)
+				- [hold_amps:](#)
+				- [microsteps:](#)
+				- [stallguard:](#)
+				- [stallguard_debug:](#)
+				- [toff_disable:](#)
+				- [toff_stealthchop:](#)
+				- [toff_coolstep:](#)
+				- [run_mode:](#)
+				- [homing_mode:](#)
+				- [use_enable:](#)
+			- *[Stepping Option 4]* [RC Servo:](#)
+				- [output_pin:](#)
+				- [pwm_hz:](#)
+				- [min_pulse_us:](#)
+				- [max_pulse_us:](#)
+			- *[Stepping Option 5]* [Dynamixel Servo (Protocol 2):](#)
+				- [id:](#)
+				- [uart:](#)
+					- [txd_pin:](#)
+					- [rxd_pin:](#)
+					- [rts_pin:](#)
+					- [baud:](#)
+					- [mode:](#)
+				- [count_min:](#)
+				- [count_max:](#)
+			- *[Stepping Option 6]* [Dynamixel Servo:](#)
+			- *[Stepping Option 7]* [Unipolar Motors:](#)
 - [spi:](#user-content-spi)
 	- [miso_pin:](#user-content-miso_pin)
 	- [mosi_pin:](#user-content-mosi_pin)
@@ -82,11 +118,12 @@ Default: `Null`
 Interactions: None  
 Details: Descriptive text such as "ESP32 Dev Controller V4".
 
-### stepping:
+### stepping: 
+See [FluidNC-Motor-Setup](https://github.com/longus/FluidNC/wiki/FluidNC-Motor-Setup)
 
 - <a id="user-content-engine">**engine:**  
 	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
-	Range: [RMT | I2S_static | I2S_STREAM]  
+	Range: [RMT | TIMED | I2S_static | I2S_STREAM]  
 	Default: `✪`  
 	Interactions: ✪  
 	Details: ✪
@@ -121,6 +158,7 @@ Details: Descriptive text such as "ESP32 Dev Controller V4".
 
 
 ### axes:
+See [FluidNC-Motor-Setup](https://github.com/longus/FluidNC/wiki/FluidNC-Motor-Setup)
 
 - <a id="user-content-shared_stepper_disable_pin">**shared_stepper_disable_pin:**
 Type: [ESP 32 Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins)  
@@ -159,7 +197,7 @@ Details: ✪
 		Interactions: ✪  
 		Details: ✪
 
-	- <a id="user-content-homing">**homing:** (see [FluidNC Limit Switch and Homing Setup](https://github.com/longus/FluidNC/wiki/FluidNC-Homing))  
+	- <a id="user-content-homing">**homing:** (see [FluidNC Limit Switch and Homing Setup](https://github.com/longus/FluidNC/wiki/FluidNC-Homing))
 
 		- <a id="user-content-cycle">**cycle:**  
 			Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-cycle)  
@@ -217,7 +255,7 @@ Details: ✪
 			Default: `250`  
 			Details: Sets the amount of time (in milliseconds) the machine will pause between moves to allow the machine to settle.
 
-	- <a id="user-content-motor01">**motor[0|1]:**
+	- <a id="user-content-motor01">**motor[0|1]:** (see [FluidNC-Motor-Setup](https://github.com/longus/FluidNC/wiki/FluidNC-Motor-Setup))
 
 		- <a id="user-content-limit_neg_pin">**limit_neg_pin**  
 			Type: [ESP 32 Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins)  
@@ -253,7 +291,7 @@ Details: ✪
 			Default: `1.000`  
 			Details: Sets how many millimeters the motor will back off of the limit switch after touching. If you have a 2 motor ganged axis and your limit switches are not accurately aligned, you can give each axis a slightly different value.
 
-		- <a id="user-content-stepstick">**stepstick:**  
+		- <a id="user-content-stepstick">**stepstick:**
 
 			- <a id="user-content-step_pin">**step_pin:**  
 				Type: ✪  
@@ -306,6 +344,8 @@ Details: ✪
 
 
 ### spi:
+See [FluidNC-Motor-Setup](https://github.com/longus/FluidNC/wiki/FluidNC-Motor-Setup)
+
 - <a id="user-content-miso_pin">**miso_pin:**  
 	Type: [ESP 32 Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins)  
 	Range: ✪  
@@ -329,6 +369,7 @@ Details: ✪
 
 
 ### sdcard:
+See [SD Card](https://github.com/longus/FluidNC/wiki/SD-Card)
 
 - <a id="user-content-cs_pin">**cs_pin:**  
 	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
@@ -346,6 +387,7 @@ Details: ✪
 
 
 ### coolant:
+See [Coolant](https://github.com/longus/FluidNC/wiki/Coolant)
 
 - <a id="user-content-flood_pin">**flood_pin:**  
 	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
@@ -363,6 +405,7 @@ Details: ✪
 
 
 ### probe:
+See [Probe](https://github.com/longus/FluidNC/wiki/Probe)
 
 - <a id="user-content-probe_pin">**probe_pin:**  
 	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
@@ -373,6 +416,8 @@ Details: ✪
 
 
 ### PWM:
+See [Fluid-Spindle-Setup](https://github.com/longus/FluidNC/wiki/Fluid-Spindle-Setup#pwm)
+
 - <a id="user-content-pwm_hz">**pwm_hz:**  
 	Type: [✪](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-✪)  
 	Range: ✪  
