@@ -1,6 +1,7 @@
 ## Contents:
 - [name:](#user-content-name)
 - [board:](#user-content-board)
+- [kinematics:](https://github.com/longus/FluidNC/wiki/Kinematics)
 - [stepping:](#user-content-stepping)
 	- [engine:](#user-content-engine)
 	- [idle_ms:](#user-content-idle_ms)
