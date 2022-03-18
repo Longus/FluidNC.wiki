@@ -1,0 +1,183 @@
+# Overview
+
+Blah, blah, blah basic config hierarchy dictionary.
+
+## Contents:
+- [name:](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#name)
+- [board:](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#board)
+- [meta](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#meta)
+- [arc_tolerance_mm](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#arc_tolerance_mm)
+- [junction_deviation_mm](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#junction_deviation_mm)
+- [verbose_errors](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#verbose_errors)
+- [report_inches](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#report_inches)
+- [enable_parking_override_control](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#enable_parking_override_control)
+- [use_line_numbers](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#use_line_numbers)
+- [planner_blocks](https://github.com/bdring/FluidNC/wiki/FluidNC-Global-Keys#planner_blocks)
+- [kinematics:](https://github.com/longus/FluidNC/wiki/Kinematics)
+  - Optional Kinematics Type
+- [stepping:]`(#user-content-stepping)`
+	- [engine:]`(#engine)`
+        - [idle_ms:]`(#idle_ms)`
+        - [pulse_us:]`(#pulse_us)`
+        - [dir_delay_us:]`(#dir_delay_us)`
+        - [disable_delay_us:]`(#disable_delay_us)` 
+- [axes:]`(#axes)`
+	- [shared_stepper_disable_pin:]`(#shared_stepper_disable_pin)`
+	- [[x|y|z|a|b|c]:]`(#xyzabc)`
+		- [acceleration_mm_per_sec2:]`(#acceleration_mm_per_sec2)`
+		- [max_rate_mm_per_min:]`(#max_rate_mm_per_min)`
+		- [max_travel_mm:]`(#max_travel_mm)`
+		- [soft_limits:]`(#soft_limits)`
+		- [steps_per_mm:]`(#steps_per_mm)`
+		- [homing:]`(#homing)`
+			- [allow_single_axis:]`(#allow_single_axis)`
+			- [cycle:]`(#cycle)`
+			- [debounce_ms:]`(#debounce_ms)`
+			- [feed_mm_per_min:]`(#feed_mm_per_min)`
+			- [feed_scaler:]`(#feed_scaler)`
+			- [mpos_mm:]`(#mpos_mm)`
+			- [positive_direction:]`(#positive_direction)`
+			- [seek_mm_per_min:]`(#seek_mm_per_min)`
+			- [seek_scaler:]`(#seek_scaler)`
+			- [settle_ms:]`(#settle_ms)`
+		- [motor[0|1]:]`(#motor01)` 
+			- [hard_limits:]`(#hard_limits)`
+			- [limit_all_pin:]`(#limit_all_pin)`
+			- [limit_neg_pin:]`(#limit_neg_pin)`
+			- [limit_pos_pin:]`(#limit_pos_pin)`
+			- [null_motor:]`(#null_motor)`
+			- [pulloff_mm:]`(#pulloff_mm)`
+			- *[Stepping Option ✪]* [standard_stepper:]`(#standard_stepper)`
+				- [step_pin:]`(#step_pin)`
+				- [direction_pin:]`(#direction_pin)`
+				- [disable_pin:]`(#disable_pin)`
+			- *[Stepping Option ✪]* [stepstick:]`(#stepstick)`
+				- [step_pin:]`(#step_pin)`
+				- [direction_pin:]`(#direction_pin)`
+				- [disable_pin:]`(#disable_pin)`
+				- [ms1_pin:]`(#ms1_pin)`
+				- [ms2_pin:]`(#ms2_pin)`
+				- [ms3_pin:]`(#ms3_pin)`
+				- [reset_pin:]`(#reset_pin)`
+			- *[Stepping Option ✪]* [tmc_2130:]`(#tmc_2130)`
+				- [cs_pin:]`(#cs_pin)`
+				- [direction_pin:]`(#direction_pin)`
+				- [disable_pin:]`(#disable_pin)`
+				- [hold_amps:]`(#hold_amps)`
+				- [homing_mode:]`(#homing_mode)`
+				- [microsteps:]`(#microsteps)`
+				- [r_sense_ohms:]`(#r_sense_ohms)`
+				- [run_amps:]`(#run_amps)`
+				- [run_mode:]`(#run_mode)`
+				- [spi_index:]`(#spi_index)`
+				- [stallguard:]`(#stallguard)`
+				- [stallguard_debug:]`(#stallguard_debug)`
+				- [step_pin:]`(#step_pin)`
+				- [toff_coolstep:]`(#toff_coolstep)`
+				- [toff_disable:]`(#toff_disable)`
+				- [toff_stealthchop:]`(#toff_stealthchop)`
+				- [use_enable:]`(#use_enable)`
+			- *[Stepping Option ✪]* [tmc_2209:]`(#tmc_2209)`
+				- [step_pin:]`(#step_pin)`
+				- [direction_pin:]`(#direction_pin)`
+				- [disable_pin:]`(#disable_pin)`
+				- [uart:]`(#uart)`
+					- [txd_pin:]`(#txd_pin)`
+					- [rxd_pin:]`(#rxd_pin)`
+					- [rts_pin:]`(#rts_pin)`
+					- [cts_pin:]`(#cts_pin)`
+					- [baud:]`(#baud)`
+					- [mode:]`(#mode)`
+				- [r_sense_ohms:]`(#r_sense_ohms)`
+				- [run_amps:]`(#run_amps)`
+				- [hold_amps:]`(#hold_amps)`
+				- [microsteps:]`(#microsteps)`
+				- [stallguard:]`(#stallguard)`
+				- [toff_disable:]`(#toff_disable)`
+				- [toff_stealthchop:]`(#toff_stealthchop)`
+				- [toff_coolstep:]`(#toff_coolstep)`
+				- [run_mode:]`(#run_mode)`
+				- [homing_mode:]`(#homing_mode)`
+				- [use_enable:]`(#use_enable)`
+			- *[Stepping Option ✪]* [tmc_5160:]`(#tmc_5160)`
+				- [step_pin:]`(#step_pin)`
+				- [direction_pin:]`(#direction_pin)`
+				- [disable_pin:]`(#disable_pin)`
+				- [cs_pin:]`(#cs_pin)`
+				- [spi_index:]`(#spi_index)`
+				- [r_sense_ohms:]`(#r_sense_ohms)`
+				- [run_amps:]`(#run_amps)`
+				- [hold_amps:]`(#hold_amps)`
+				- [microsteps:]`(#microsteps)`
+				- [stallguard:]`(#stallguard)`
+				- [stallguard_debug:]`(#stallguard_debug)`
+				- [toff_disable:]`(#toff_disable)`
+				- [toff_stealthchop:]`(#toff_stealthchop)`
+				- [toff_coolstep:]`(#toff_coolstep)`
+				- [run_mode:]`(#run_mode)`
+				- [homing_mode:]`(#homing_mode)`
+				- [use_enable:]`(#use_enable)`
+			- *[Stepping Option ✪]* [rc_servo:]`(#rc_servo)`
+				- [output_pin:]`(#output_pin)`
+				- [pwm_hz:]`(#pwm_hz)`
+				- [min_pulse_us:]`(#min_pulse_us)`
+				- [max_pulse_us:]`(#max_pulse_us)`
+			- *[Stepping Option ✪]* [Dynamixel Servo (Protocol 2):]`(#[Stepping)`
+				- [id:]`(#id)`
+				- [uart:]`(#uart)`
+					- [txd_pin:]`(#txd_pin)`
+					- [rxd_pin:]`(#rxd_pin)`
+					- [rts_pin:]`(#rts_pin)`
+					- [baud:]`(#baud)`
+					- [mode:]`(#mode)`
+				- [count_min:]`(#count_min)`
+				- [count_max:]`(#count_max)`
+			- *[Stepping Option ✪]* [Dynamixel Servo:]`(#[Stepping)`
+			- *[Stepping Option ✪]* [Unipolar Motors:]`(#[Stepping)`
+- [i2so:]`(#i2so)`
+	- [bck_pin:]`(#bck_pin)`
+	- [data_pin:]`(#data_pin)`
+	- [ws_pin:]`(#ws_pin)`
+- [spi:]`(#spi)`
+	- [miso_pin:]`(#miso_pin)`
+	- [mosi_pin:]`(#mosi_pin)`
+	- [sck_pin:]`(#sck_pin)`
+- [sdcard:]`(#sdcard)`
+	- [card_detect_pin:]`(#card_detect_pin)`
+	- [cs_pin:]`(#cs_pin)`
+- [control:]`(#control)`
+	- [safety_door_pin:]`(#safety_door_pin)`
+	- [reset_pin:]`(#reset_pin)`
+	- [feed_hold_pin:]`(#feed_hold_pin)`
+	- [cycle_start_pin:]`(#cycle_start_pin)`
+	- [macro0_pin:]`(#macro0_pin)`
+	- [macro1_pin:]`(#macro1_pin)`
+	- [macro2_pin:]`(#macro2_pin)`
+	- [macro3_pin:]`(#macro3_pin)`
+- [coolant:]`(#coolant)`
+	- [flood_pin:]`(#flood_pin)`
+	- [mist_pin:]`(#mist_pin)`
+	- [delay_ms:]`(#delay_ms)`
+- [probe:]`(#probe)`
+	- [probe_pin:]`(#probe_pin)`
+	- [check_mode_start:]`(#check_mode_start)`
+- [macros:]`(#macros)`
+	- [startup_line0:]`(#startup_line0)`
+	- [startup_line1:]`(#startup_line1)`
+	- [macro0:]`(#macro0)`
+	- [macro1:]`(#macro1)`
+	- [macro2:]`(#macro2)`
+	- [macro3:]`(#macro3)`
+- [start:]`(#start)`
+	- [must_home:]`(#must_home)`
+- [PWM:]`(#pwm)`
+	- [direction_pin:]`(#direction_pin)`
+	- [disable_with_s0:]`(#disable_with_s0)`
+	- [enable_pin:]`(#enable_pin)`
+	- [output_pin:]`(#output_pin)`
+	- [pwm_hz:]`(#pwm_hz)`
+	- [s0_with_disable:]`(#s0_with_disable)`
+	- [speed_map:]`(#speed_map)`
+	- [spindown_ms:]`(#spindown_ms)`
+	- [spinup_ms:]`(#spinup_ms)`
+	- [tool_num:]`(#tool_num)`
