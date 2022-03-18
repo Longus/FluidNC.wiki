@@ -11,31 +11,34 @@
 - [axes:](#user-content-axes)
 	- [shared_stepper_disable_pin:](#user-content-shared_stepper_disable_pin)
 	- [[x|y|z|a|b|c]:](#user-content-xyzabc)
-		- [steps_per_mm:](#user-content-steps_per_mm)
-		- [max_rate_mm_per_min:](#user-content-max_rate_mm_per_min)
 		- [acceleration_mm_per_sec2:](#user-content-acceleration_mm_per_sec2)
+		- [max_rate_mm_per_min:](#user-content-max_rate_mm_per_min)
 		- [max_travel_mm:](#user-content-max_travel_mm)
+		- [soft_limits:](#user-content-soft_limits)
+		- [steps_per_mm:](#user-content-steps_per_mm)
 		- [homing:](#user-content-homing)
+			- [allow_single_axis:](#user-content-allow_single_axis)
 			- [cycle:](#user-content-cycle)
-			- [allow_single_axis](#user-content-allow_single_axis)
-			- [positive_direction:](#user-content-positive_direction)
-			- [mpos_mm:](#user-content-mpos_mm)
-			- [seek_mm_per_min:](#user-content-seek_mm_per_min)
-			- [seek_scaler:](#user-content-seek_scaler)
+			- [debounce_ms:](#user-content-debounce_ms)
 			- [feed_mm_per_min:](#user-content-feed_mm_per_min)
 			- [feed_scaler:](#user-content-feed_scaler)
+			- [mpos_mm:](#user-content-mpos_mm)
+			- [positive_direction:](#user-content-positive_direction)
+			- [seek_mm_per_min:](#user-content-seek_mm_per_min)
+			- [seek_scaler:](#user-content-seek_scaler)
 			- [settle_ms:](#user-content-settle_ms)
 		- [motor[0|1]:](#user-content-motor01) 
+			- [hard_limits:](#user-content-hard_limits)
+			- [limit_all_pin:](#user-content-limit_all_pin)
 			- [limit_neg_pin:](#user-content-limit_neg_pin)
 			- [limit_pos_pin:](#user-content-limit_pos_pin)
-			- [limit_all_pin:](#user-content-limit_all_pin)
-			- [hard_limits:](#user-content-hard_limits)
+			- [null_motor:](#user-content-null_motor)
 			- [pulloff_mm:](#user-content-pulloff_mm)
-			- *[Stepping Option 1]* [standard_stepper:](#user-content-stepstick)
+			- *[Stepping Option ✪]* [standard_stepper:](#user-content-standard_stepper)
 				- [step_pin:](#user-content-step_pin)
 				- [direction_pin:](#user-content-direction_pin)
 				- [disable_pin:](#user-content-disable_pin)
-			- *[Stepping Option 2]* [stepstick:](#user-content-stepstick)
+			- *[Stepping Option ✪]* [stepstick:](#user-content-stepstick)
 				- [step_pin:](#user-content-step_pin)
 				- [direction_pin:](#user-content-direction_pin)
 				- [disable_pin:](#user-content-disable_pin)
@@ -43,7 +46,50 @@
 				- [ms2_pin:](#user-content-ms2_pin)
 				- [ms3_pin:](#user-content-ms3_pin)
 				- [reset_pin:](#user-content-reset_pin)
-			- *[Stepping Option 3]* [Trinamic:](#user-content-stepstick)
+			- *[Stepping Option ✪]* [tmc_2130:](#user-content-tmc_2130)
+				- [cs_pin:](#)
+				- [direction_pin:](#user-content-direction_pin)
+				- [disable_pin:](#user-content-disable_pin)
+				- [hold_amps:](#)
+				- [homing_mode:](#)
+				- [microsteps:](#)
+				- [r_sense_ohms:](#)
+				- [run_amps:](#)
+				- [run_mode:](#)
+				- [spi_index:](#)
+				- [stallguard:](#)
+				- [stallguard_debug:](#)
+				- [step_pin:](#user-content-step_pin)
+				- [toff_coolstep:](#)
+				- [toff_disable:](#)
+				- [toff_stealthchop:](#)
+				- [use_enable:](#)
+			- *[Stepping Option ✪]* [tmc_2209:](#user-content-tmc_2209)
+				- [step_pin:](#user-content-step_pin)
+				- [direction_pin:](#user-content-direction_pin)
+				- [disable_pin:](#user-content-disable_pin)
+				- [uart:](#user-content-uart)
+					- [txd_pin:](#user-content-txd_pin)
+					- [rxd_pin:](#user-content-rxd_pin)
+					- [rts_pin:](#user-content-rts_pin)
+					- [cts_pin:](#user-content-cts_pin)
+					- [baud:](#user-content-baud)
+					- [mode:](#user-content-mode)
+				- [r_sense_ohms:](#)
+				- [run_amps:](#)
+				- [hold_amps:](#)
+				- [microsteps:](#)
+				- [stallguard:](#)
+				- [toff_disable:](#)
+				- [toff_stealthchop:](#)
+				- [toff_coolstep:](#)
+				- [run_mode:](#)
+				- [homing_mode:](#)
+				- [use_enable:](#)
+			- *[Stepping Option ✪]* [tmc_5160:](#user-content-tmc_5160)
+				- [step_pin:](#user-content-step_pin)
+				- [direction_pin:](#user-content-direction_pin)
+				- [disable_pin:](#user-content-disable_pin)
 				- [cs_pin:](#)
 				- [spi_index:](#)
 				- [r_sense_ohms:](#)
@@ -58,12 +104,12 @@
 				- [run_mode:](#)
 				- [homing_mode:](#)
 				- [use_enable:](#)
-			- *[Stepping Option 4]* [RC Servo:](#)
+			- *[Stepping Option ✪]* [rc_servo:](#user-content-rc_servo)
 				- [output_pin:](#)
 				- [pwm_hz:](#)
 				- [min_pulse_us:](#)
 				- [max_pulse_us:](#)
-			- *[Stepping Option 5]* [Dynamixel Servo (Protocol 2):](#)
+			- *[Stepping Option ✪]* [Dynamixel Servo (Protocol 2):](#)
 				- [id:](#)
 				- [uart:](#)
 					- [txd_pin:](#)
@@ -73,36 +119,62 @@
 					- [mode:](#)
 				- [count_min:](#)
 				- [count_max:](#)
-			- *[Stepping Option 6]* [Dynamixel Servo:](#)
-			- *[Stepping Option 7]* [Unipolar Motors:](#)
+			- *[Stepping Option ✪]* [Dynamixel Servo:](#)
+			- *[Stepping Option ✪]* [Unipolar Motors:](#)
+- [i2so:](#user-content-i2so)
+	- [bck_pin:](#user-content-bck_pin)
+	- [data_pin:](#user-content-data_pin)
+	- [ws_pin:](#user-content-ws_pin)
 - [spi:](#user-content-spi)
 	- [miso_pin:](#user-content-miso_pin)
 	- [mosi_pin:](#user-content-mosi_pin)
 	- [sck_pin:](#user-content-sck_pin)
 - [sdcard:](#user-content-sdcard)
-	- [cs_pin:](#user-content-cs_pin)
 	- [card_detect_pin:](#user-content-card_detect_pin)
+	- [cs_pin:](#user-content-cs_pin)
+- [control:](#user-content-control)
+	- [safety_door_pin:](#user-content-safety_door_pin)
+	- [reset_pin:](#user-content-reset_pin)
+	- [feed_hold_pin:](#user-content-feed_hold_pin)
+	- [cycle_start_pin:](#user-content-cycle_start_pin)
+	- [macro0_pin:](#user-content-macro0_pin)
+	- [macro1_pin:](#user-content-macro1_pin)
+	- [macro2_pin:](#user-content-macro2_pin)
+	- [macro3_pin:](#user-content-macro3_pin)
 - [coolant:](#user-content-coolant)
 	- [flood_pin:](#user-content-flood_pin)
 	- [mist_pin:](#user-content-mist_pin)
+	- [delay_ms:](#user-content-delay_ms)
 - [probe:](#user-content-probe)
 	- [probe_pin:](#user-content-probe_pin)
+	- [check_mode_start:](#user-content-check_mode_start)
+- [macros:](#user-content-macros)
+	- [startup_line0:](#user-content-startup_line0)
+	- [startup_line1:](#user-content-startup_line1)
+	- [macro0:](#user-content-macro0)
+	- [macro1:](#user-content-macro1)
+	- [macro2:](#user-content-macro2)
+	- [macro3:](#user-content-macro3)
+- [start:](#user-content-start)
+	- [must_home:](#user-content-must_home)
 - [PWM:](#user-content-pwm)
-	- [pwm_hz:](#user-content-pwm_hz)
-	- [output_pin:](#user-content-output_pin)
-	- [enable_pin:](#user-content-enable_pin)
 	- [direction_pin:](#user-content-direction_pin)
 	- [disable_with_s0:](#user-content-disable_with_s0)
+	- [enable_pin:](#user-content-enable_pin)
+	- [output_pin:](#user-content-output_pin)
+	- [pwm_hz:](#user-content-pwm_hz)
 	- [s0_with_disable:](#user-content-s0_with_disable)
-	- [spinup_ms:](#user-content-spinup_ms)
-	- [spindown_ms:](#user-content-spindown_ms)
-	- [tool_num:](#user-content-tool_num)
 	- [speed_map:](#user-content-speed_map)
+	- [spindown_ms:](#user-content-spindown_ms)
+	- [spinup_ms:](#user-content-spinup_ms)
+	- [tool_num:](#user-content-tool_num)
 
 
 
 
 ## Details:
+
+See [FluidNC-Config-File-Overview](https://github.com/longus/FluidNC/wiki/FluidNC-Config-File-Overview)
 
 ### name:
 Type: [String](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-string)  
@@ -197,6 +269,12 @@ Details: ✪
 		Interactions: ✪  
 		Details: ✪
 
+	- <a id="user-content-soft_limits">[**soft_limits:**]
+		Type: [Boolean](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-boolean)  
+		Default: `✪`  
+		Interactions: ✪  
+		Details: ✪
+
 	- <a id="user-content-homing">**homing:** (see [FluidNC Limit Switch and Homing Setup](https://github.com/longus/FluidNC/wiki/FluidNC-Homing))
 
 		- <a id="user-content-cycle">**cycle:**  
@@ -257,6 +335,13 @@ Details: ✪
 
 	- <a id="user-content-motor01">**motor[0|1]:** (see [FluidNC-Motor-Setup](https://github.com/longus/FluidNC/wiki/FluidNC-Motor-Setup))
 
+		- <a id="user-content-null_motor">**null_motor**  
+			Type:   
+			Range: ✪  
+			Default:   
+			Interactions:   
+			Details:   
+
 		- <a id="user-content-limit_neg_pin">**limit_neg_pin**  
 			Type: [ESP 32 Pin](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins)  
 			Range: ✪  
@@ -291,7 +376,58 @@ Details: ✪
 			Default: `1.000`  
 			Details: Sets how many millimeters the motor will back off of the limit switch after touching. If you have a 2 motor ganged axis and your limit switches are not accurately aligned, you can give each axis a slightly different value.
 
-		- <a id="user-content-stepstick">**stepstick:**
+		- *[A✪ Option 1]* <a id="user-content-stepstick">**stepstick:**
+
+			- <a id="user-content-step_pin">**step_pin:**  
+				Type: ✪  
+				Range: ✪  
+				Default: `✪`  
+				Interactions: ✪  
+				Details: ✪
+
+			- <a id="user-content-direction_pin">**direction_pin:**  
+				Type: ✪  
+				Range: ✪  
+				Default: `✪`  
+				Interactions: ✪  
+				Details: ✪
+
+			- <a id="user-content-disable_pin">**disable_pin:**  
+				Type: ✪  
+				Range: ✪  
+				Default: `✪`  
+				Interactions: ✪  
+				Details: ✪
+
+			- <a id="user-content-ms1_pin">**ms1_pin:**  
+				Type: ✪  
+				Range: ✪  
+				Default: `✪`  
+				Interactions: ✪  
+				Details: ✪
+
+			- <a id="user-content-ms2_pin">**ms2_pin:**  
+				Type: ✪  
+				Range: ✪  
+				Default: `✪`  
+				Interactions: ✪  
+				Details: ✪
+
+			- <a id="user-content-ms3_pin">**ms3_pin:**  
+				Type: ✪  
+				Range: ✪  
+				Default: `✪`  
+				Interactions: ✪  
+				Details: ✪
+
+			- <a id="user-content-reset_pin">**reset_pin:**  
+				Type: ✪  
+				Range: ✪  
+				Default: `✪`  
+				Interactions: ✪  
+				Details: ✪
+
+		- *[A✪ Option 1]* <a id="user-content-tmc_2130">**tmc_2130:**
 
 			- <a id="user-content-step_pin">**step_pin:**  
 				Type: ✪  
