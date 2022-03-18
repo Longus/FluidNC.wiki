@@ -2,8 +2,10 @@
 - [Uploading or Compiling](https://github.com/longus/FluidNC/wiki/FluidNC-Compiling)
 - [FluidNC Hardware](https://github.com/longus/FluidNC/wiki/Hardware-that-Runs-FluidNC)
 - Configuration
-  - [Config File Spec](https://github.com/longus/FluidNC/wiki/FluidNC-Config-File-Overview)
-  - [config.yaml-Reference](https://github.com/Longus/FluidNC/wiki/config.yaml-Reference)
+  - Config File
+    - [Config File Spec](https://github.com/longus/FluidNC/wiki/FluidNC-Config-File-Overview)
+    - [Config-Item-Reference](https://github.com/Longus/FluidNC/wiki/Config-Item-Reference)
+    - [Dictionary](https://github.com/Longus/FluidNC/wiki/Dictionary)
   - Pins
     - [ESP32 Pin Reference](https://github.com/longus/FluidNC/wiki/ESP32-Pin-Reference)
     - [Config file format](https://github.com/longus/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins)
