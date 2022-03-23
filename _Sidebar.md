@@ -1,4 +1,5 @@
 - [Home](https://github.com/longus/FluidNC/wiki)
+- [Wiki Search Form](https://github.com/bdring/FluidNC/search?q=&type=wikis)
 - [Uploading or Compiling](https://github.com/longus/FluidNC/wiki/FluidNC-Compiling)
 - [FluidNC Hardware](https://github.com/longus/FluidNC/wiki/Hardware-that-Runs-FluidNC)
 - Configuration
