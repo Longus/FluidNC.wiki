@@ -24,7 +24,7 @@ Blah, blah, blah basic config hierarchy dictionary.
 - [axes:](https://github.com/Longus/FluidNC/wiki/Dictionary#axes)
 	- [shared_stepper_disable_pin:](https://github.com/Longus/FluidNC/wiki/Dictionary#shared_stepper_disable_pin)
 	- [[x|y|z|a|b|c]:](https://github.com/Longus/FluidNC/wiki/Dictionary#xyzabc)
-		- [acceleration_mm_per_sec2:](https://github.com/Longus/FluidNC/wiki/Dictionary#disable_delay_usacceleration_mm_per_sec2)`
+		- [acceleration_mm_per_sec2:](https://github.com/Longus/FluidNC/wiki/Dictionary#disable_delay_usacceleration_mm_per_sec2)
 		- [max_rate_mm_per_min:](https://github.com/Longus/FluidNC/wiki/Dictionary#max_rate_mm_per_min)
 		- [max_travel_mm:](https://github.com/Longus/FluidNC/wiki/Dictionary#max_travel_mm)
 		- [soft_limits:](https://github.com/Longus/FluidNC/wiki/Dictionary#soft_limits)
@@ -40,14 +40,14 @@ Blah, blah, blah basic config hierarchy dictionary.
 			- [seek_mm_per_min:](https://github.com/Longus/FluidNC/wiki/Dictionary#seek_mm_per_min)
 			- [seek_scaler:](https://github.com/Longus/FluidNC/wiki/Dictionary#seek_scaler)
 			- [settle_ms:](https://github.com/Longus/FluidNC/wiki/Dictionary#settle_ms)
-		- [motor[0|1]:](https://github.com/Longus/FluidNC/wiki/Dictionary#motor01)`
+		- [motor[0|1]:](https://github.com/Longus/FluidNC/wiki/Dictionary#motor01) 
 			- [hard_limits:](https://github.com/Longus/FluidNC/wiki/Dictionary#hard_limits)
 			- [limit_all_pin:](https://github.com/Longus/FluidNC/wiki/Dictionary#limit_all_pin)
 			- [limit_neg_pin:](https://github.com/Longus/FluidNC/wiki/Dictionary#limit_neg_pin)
 			- [limit_pos_pin:](https://github.com/Longus/FluidNC/wiki/Dictionary#limit_pos_pin)
 			- [null_motor:](https://github.com/Longus/FluidNC/wiki/Dictionary#null_motor)
 			- [pulloff_mm:](https://github.com/Longus/FluidNC/wiki/Dictionary#pulloff_mm)
-			- *[Stepping Option ✪]* [standard_stepper:](https://github.com/Longus/FluidNC/wiki/Dictionary#disable_delay_usstandard_stepper)`
+			- *[Stepping Option ✪]* [standard_stepper:](https://github.com/Longus/FluidNC/wiki/Dictionary#disable_delay_usstandard_stepper)
 				- [step_pin:](https://github.com/Longus/FluidNC/wiki/Dictionary#step_pin)
 				- [direction_pin:](https://github.com/Longus/FluidNC/wiki/Dictionary#direction_pin)
 				- [disable_pin:](https://github.com/Longus/FluidNC/wiki/Dictionary#disable_pin)
@@ -133,7 +133,7 @@ Blah, blah, blah basic config hierarchy dictionary.
 				- [count_min:](https://github.com/Longus/FluidNC/wiki/Dictionary#count_min)
 				- [count_max:](https://github.com/Longus/FluidNC/wiki/Dictionary#count_max)
 			- *[Stepping Option ✪]* [Dynamixel Servo:](https://github.com/Longus/FluidNC/wiki/Dictionary#[Stepping)
-			- *[Stepping Option ✪]* [Unipolar Motors:](https://github.com/Longus/FluidNC/wiki/Dictionary#Stepping)`
+			- *[Stepping Option ✪]* [Unipolar Motors:](https://github.com/Longus/FluidNC/wiki/Dictionary#Stepping)
 - [i2so:](https://github.com/Longus/FluidNC/wiki/Dictionary#i2so)
 	- [bck_pin:](https://github.com/Longus/FluidNC/wiki/Dictionary#bck_pin)
 	- [data_pin:](https://github.com/Longus/FluidNC/wiki/Dictionary#data_pin)
@@ -170,6 +170,8 @@ Blah, blah, blah basic config hierarchy dictionary.
 	- [macro3:](https://github.com/Longus/FluidNC/wiki/Dictionary#macro3)
 - [start:](https://github.com/Longus/FluidNC/wiki/Dictionary#start)
 	- [must_home:](https://github.com/Longus/FluidNC/wiki/Dictionary#must_home)
+   - [deactivate_parking](https://github.com/bdring/FluidNC/wiki/Start-Config-File-Group#deactivate_parking)
+   - [check_limits](https://github.com/bdring/FluidNC/wiki/Start-Config-File-Group#check_limits)
 - [PWM:](https://github.com/Longus/FluidNC/wiki/Dictionary#pwm)
 	- [direction_pin:](https://github.com/Longus/FluidNC/wiki/Dictionary#direction_pin)
 	- [disable_with_s0:](https://github.com/Longus/FluidNC/wiki/Dictionary#disable_with_s0)
