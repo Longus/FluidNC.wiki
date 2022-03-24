@@ -1,4 +1,8 @@
 - [Home](https://github.com/bdring/FluidNC/wiki)
+<form class="example" action="action_page.php">
+  <input type="text" placeholder="Search.." name="search">
+  <button type="submit"><i class="fa fa-search"></i></button>
+</form>
 - [Uploading or Compiling](https://github.com/bdring/FluidNC/wiki/FluidNC-Compiling)
 - [FluidNC Hardware](https://github.com/bdring/FluidNC/wiki/Hardware-that-Runs-FluidNC)
 - Configuration
