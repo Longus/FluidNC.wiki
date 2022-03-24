@@ -1,1 +1,1 @@
-Replace "Seach_FluidNC" with your search term.
+Enter your term you are looking for in the **Search** field at the top of the page. 
