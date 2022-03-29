@@ -1,4 +1,10 @@
-# FluidNC limit switch and homing setup
+<!-- 
+  - fixed where outline format went astray
+  - added links in 'Motor Keys for Homing'
+  - title capitalization for headings
+-->
+
+# FluidNC Limit Switch and Homing Setup
 
 ### Overview
 
@@ -8,67 +14,65 @@ An IO pin can only be used once. You can use parallel or series wiring for multi
 
 **Note:** For a deeper explanation of machine space setup, [see this page](https://github.com/bdring/FluidNC/wiki/Machine-Space-and-Homing).
 
-### Homing group keys
+### Homing Group Keys
 
 These key are for the axis. Even if an axis more than one motor, it still homes towards one end and at a specific speed.
 
+- <a id="cycle">**cycle:**
+  - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-cycle)
+  - Range: -1 to 6
+  - Default: `-1`
+  - Interactions: multi-axis homing cannot be used with CoreXY, because 2 motors are used for each axis move.
+  - Details: A setting of 1 or greater enables the axis for homing with `$H`. Anything lower than 1 will be an inactive cycle and no homing will occur for that axis.  
+    Homing cycles allow you to home axes sequentially or group a few axes into a single cycle   for multi-axis homing. Assign the same number to multiple axes to home them in the same   cycle.  
+    Typically you would put the Z axis on `cycle: 1` and the other axes on higher cycles.
 
+- <a id="user-content-allow_single_axis">**allow_single_axis:**
+  - Type: [Boolean](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-boolean)
+  - Default: `true`
+  - Details: Allows single axis homing for the axis (example: `$HX` to home the X axis).  
+    Set to false if you do not have limits switches, or to block the command. You might want to block it because a single axis home unlocks the machine even though other axes may not be homed. Soft limits are only accurate on homed axes and will not protect a machine that has not homed all axes.
 
- - <a id="cycle">**cycle:**  
-   - Type: [Integer](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-cycle)  
-   - Range: -1 to 6  
-   - Default: `-1`
-   - Interactions: multi-axis homing cannot be used with CoreXY, because 2 motors are used for each axis move.  
-   - Details: A setting of 1 or greater enables the axis for homing with `$H`. Anything lower than 1 will be an inactive cycle and no homing will occur for that axis.  
-      Homing cycles allow you to home axes sequentially or group a few axes into a single cycle for multi-axis homing. Assign the same number to multiple axes to home them in the same cycle.  
-      Typically you would put the Z axis on `cycle: 1` and the other axes on higher cycles.
-
- - <a id="user-content-allow_single_axis">**allow_single_axis:**  
-   - Type: [Boolean](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-boolean)  
-   - Default: `true`  
-   - Details: Allows single axis homing for the axis (example: `$HX` to home the X axis).  
-      Set to false if you do not have limits switches, or to block the command. You might want to block it because a single axis home unlocks the machine even though other axes may not be homed. Soft limits are only accurate on homed axes and will not protect a machine that has not homed all axes.
-
- - <a id="user-content-positive_direction">**positive_direction:**  
- - Type: Boolean  
-  - Default: `true`  
+- <a id="user-content-positive_direction">**positive_direction:**
+- Type: Boolean
+  - Default: `true`
   - Details: Controls the direction in which the axis moves when homing. true will home in the positive direction, where positive means moving towards a higher position value.
 
- - <a id="user-content-mpos_mm">**mpos_mm:**  
-  - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-float)  
-  - Range: ✪  
-  - Default: `0.000`  
+- <a id="user-content-mpos_mm">**mpos_mm:**
+  - Type: [Float](https://github.com/bdring/FluidNC/wiki/FluidNC-Config-File-Overview#user-content-float)
+  - Range: ✪
+  - Default: `0.000`
   - Details: Sets the machine position after homing and limit switch pulloff in millimeters. If you want the machine position to be zero at the limit switch, set this to zero. Keep in mind the homing direction and the **pulloff_mm** values when you choose this number.
 
- - <a id="user-content-seek_mm_per_min">**seek_mm_per_min**  
-  - Type: Float  
-  - Range: greater than 0.000, workable values are generally 200.000 — 800.000  
-  - Default: `200.000`  
+- <a id="user-content-seek_mm_per_min">**seek_mm_per_min**
+  - Type: Float
+  - Range: greater than 0.000, workable values are generally 200.000 — 800.000
+  - Default: `200.000`
   - Details: Usually a faster rate to do the initial seeking of the limit switch.
 
-    - <a id="user-content-seek_scaler">**seek_scaler**  
-      Type: Float  
-      Range: ✪, workable value is slightly higher than 1  
-      Default: `1.100`  
-      Details: Sets how far the machine will move to try to find the limit switch. It is multiplied by the [**max_travel_mm**](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#axis-letter-level-config) of the axis. For example, where **seek_scaler** is 1.100, and **max_travel_mm** is 500.000, the controller will give up after moving 550.000 mm.
+- <a id="user-content-seek_scaler">**seek_scaler**
+  - Type: Float
+  - Range: ✪, workable value is slightly higher than 1
+  - Default: `1.100`
+  - Details: Sets how far the machine will move to try to find the limit switch. It is multiplied by the [**max_travel_mm**](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#axis-letter-level-config) of the axis. For example, where **seek_scaler** is 1.100, and **max_travel_mm** is 500.000, the controller will give up afmoving 550.000 mm.
 
-    - <a id="user-content-feed_mm_per_min">**feed_mm_per_min**  
-      Type: Float  
-      Range: ✪, workable values are generally 50.000 — 100.000  
-      Default: `50.000`  
-      Details: Usually a slower rate when in close proximity to the limit switch, to do the pulloff and second touch.
+- <a id="user-content-feed_mm_per_min">**feed_mm_per_min**
+  - Type: Float
+  - Range: ✪, workable values are generally 50.000 — 100.000
+  - Default: `50.000`
+  - Details: Usually a slower rate when in close proximity to the limit switch, to do pulloff and second touch.
 
-    - <a id="user-content-feed_scaler">**feed_scaler**  
-      Type: Float  
-      Range: ✪, workable value is slightly higher than 1  
-      Default: `1.100`  
-      Details: Sets how far the machine will move to try to find the limit switch in the slower feed phase of homing. It is multiplied by the **pulloff_mm** of the axis. For example, where **feed_scaler** is 1.100, and **pulloff_mm** is 3.000, the controller will give up after moving 3.300 mm.
+- <a id="user-content-feed_scaler">**feed_scaler**
+  - Type: Float
+  - Range: ✪, workable value is slightly higher than 1
+  - Default: `1.100`
+  - Details: Sets how far the machine will move to try to find the limit switch in the slower feed phase of homing. It is multiplied by the **pulloff_mm** of the axis. For example, where **feed_scaler** is 1.100, and **pulloff_mm** is 3.000, the controller will give up after moving 3.300 mm.
 
-    - <a id="user-content-settle_ms">**settle_ms**  
-      Type: [32-bit Unsigned Integer](https://en.wikipedia.org/wiki/4,294,967,295#In_computing)  
-      Range: ✪, workable values are generally 250 — 500  
-      Default: `250`  
-      Details: Sets the amount of time (in milliseconds) the machine will pause between moves to allow the machine to settle.
+- <a id="user-content-settle_ms">**settle_ms**
+  - Type: [32-bit Unsigned Integer](https://en.wikipedia.org/wiki/4,294,967,295#In_computing)
+  - Range: ✪, workable values are generally 250 — 500
+  - Default: `250`
+  - Details: Sets the amount of time (in milliseconds) the machine will pause between moves to allow the machine to settle.
 
 
 ```yaml
@@ -86,15 +90,19 @@ homing:
 
 
 
-### motor keys for homing 
+### Motor Keys for Homing
 
 The affects the specific motor doing the homing. It allows you to define different values for a 2 motor axes.
 
-- **limit_neg_pin** This is the pin used for the limit switch in the negative direction of travel 
-- **limit_pos_pin** This is the pin used for the limit switch in the positive direction of travel 
-- **limit_all_pin** Use this if you are using one switch input for more than one switch. The drawback to using switches at both ends on one input, is if a switch is activated before homing. It does not know which one, so it cannot pull off. You must do it manually.
-- **hard_limits** This is used to apply hard limits to to all the switches on this motor. Hard limits force an alarm mode, with all motion stopped when a limit switch is touched. It is a rapid uncontrolled stop that will lose position. You should rehome the machine after a hard limit alarm.
-- **pulloff_mm:** This sets how far the motor will back off of the switch after touching. If you have a 2 motor axis and your switches are not accurately aligned, you can give each axis a slightly different value.
+<!-- 
+  linked these to the locations found in 'Config-Item-Reference' 
+  NOTE: the descriptions here are not consistent with the links. Which is the SSOT?
+-->
+- [**limit_neg_pin**](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#limit_neg_pin) This is the pin used for the limit switch in the negative direction of travel 
+- [**limit_pos_pin**](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#limit_pos_pin) This is the pin used for the limit switch in the positive direction of travel 
+- [**limit_all_pin**](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#limit_all_pin) Use this if you are using one switch input for more than one switch. The drawback to using switches at both ends on one input, is if a switch is activated before homing. It does not know which one, so it cannot pull off. You must do it manually.
+- [**hard_limits**](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#hard_limits) This is used to apply hard limits to to all the switches on this motor. Hard limits force an alarm mode, with all motion stopped when a limit switch is touched. It is a rapid uncontrolled stop that will lose position. You should rehome the machine after a hard limit alarm.
+- [**pulloff_mm:**](https://github.com/bdring/FluidNC/wiki/FluidNC-Motor-Setup#pulloff_mm) This sets how far the motor will back off of the switch after touching. If you have a 2 motor axis and your switches are not accurately aligned, you can give each axis a slightly different value.
 
 ```yaml
 motor0:
@@ -116,19 +124,19 @@ Soft limits are determined by the range of motion. If you send a command that wo
 
 ```
 [MSG:INFO: Axis X (0.000,300.000)]
-``` 
+```
 
 
 
 ### Restrictions
 
-If you specify a **limit_all_pin**, you cannot specify a **limit_neg_pin** or a **limit_pos_pin**. 
+If you specify a **limit_all_pin**, you cannot specify a **limit_neg_pin** or a **limit_pos_pin**.
 
 ### Testing
 
-You can view the real time switch status in a test mode by sending the **$limits** command. The status of the switches will be displayed on the serial console. Activate switches and you should see it in the reporting.  It uses lower case for motor0 and upper case for motor1. If you have an _all switch, the same switch should report for a positive and negative end. Send **"!"** to exit this mode and return to normal control mode. It can take a few seconds to react to the **!** character and stop. 
+You can view the real time switch status in a test mode by sending the **$limits** command. The status of the switches will be displayed on the serial console. Activate switches and you should see it in the reporting.  It uses lower case for motor0 and upper case for motor1. If you have an **limit_all_pin** switch, the same switch should report for a positive and negative end. Send `!` to exit this mode and return to normal control mode. It can take a few seconds to react to the `!` character and stop.
 
-It will look like this
+It will look like this:
 
 ```
 $limits
@@ -136,16 +144,16 @@ Homing Axes: xyz
 Limit  Axes: xyz
   PosLimitPins NegLimitPins
 : x            x
-: x     X        
+: x     X
 ```
-Here is one with explanations added.
+Here is one with explanations added:
 ```
 $limits                       (The command to start the reporting)
 Homing Axes: xyz              (Your config file has a homing section for motors x,y, & z)
 Limit  Axes: xyz              (Axes x,y, & z have limit switch pins defined in the config file)
   PosLimitPins NegLimitPins   (A header for the reporting below it)
 : x            x              (motor0 has a positive x and negative x switch active. Could be an all switch)
-: x     X                     (motor0 and motor1 have positive switches active)
+: x     X                     (motor0 and motor1 [upper case] have positive switches active)
 :                             (No switches active)
 !                             (The command to stop the recording)
 ```
@@ -154,11 +162,11 @@ Limit  Axes: xyz              (Axes x,y, & z have limit switch pins defined in t
 
 Axis squaring uses 2 homing switches to make sure the axis is squared during homing. It requires 2 motors and a separate switch input for each side. If it sees this in the config file, squaring will be used. This allows us to use a stress free method. This means no side will move without the other if it does not have to. If your axis starts out square, it will never be pulled out of square (stressed) during the squaring.
 
-The above method assumes your switches are mounted squarely. That is definitely the ideal setup. If this is not the case, you can use **pulloff_mm** settings in the config file to compensate for this. This is the amount the motor reverses after touching the switch. By using different values for each motor, you can compensate for misaligned switches.  
+The above method assumes your switches are mounted squarely. That is definitely the ideal setup. If this is not the case, you can use **pulloff_mm** settings in the config file to compensate for this. This is the amount the motor reverses after touching the switch. By using different values for each motor, you can compensate for misaligned switches.
 
 ### Examples
 
-#### Single motor axes
+#### Single Motor Axes
 
 - One switch on the homed direction side
 
@@ -176,7 +184,7 @@ x:
     limit_pos_pin: gpio:2
 ```
 
-#### Ganged Motor axes
+#### Ganged Motor Axes
 
  - 2 independent switches on the homed end of each side
 ```yaml
@@ -186,7 +194,7 @@ x:
   motor1:
       limit_neg: gpio:3
 ```
- - 4 independent switches 
+ - 4 independent switches
 ```yaml
 x:
   motor0:
@@ -208,7 +216,7 @@ x:
       limit_pos_pin: gpio:5
 ```
 
-### Ganged motors with one switch input.
+### Ganged Motors with One Switch Input
 
 This configuration is not allowed in FluidNC. We use a stress free squaring method that requires separate switch inputs for each axis. With stress free squaring, if the axis starts out square, homing will never move it out of square.
 
@@ -216,5 +224,5 @@ This configuration is not allowed in FluidNC. We use a stress free squaring meth
 
 ## Trouble Shooting
 
-If you get strange behavior, you might need pull up or pull down resistors. External ones in the 3k-10k range work well. You can also apply ESP32 ones to many pins in firmware with the **:pu** or **:pd** [pin attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes). It is a good practice to put these in your config file even if you have external ones, so people reading your file will know. 
+If you get strange behavior, you might need pull up or pull down resistors. External ones in the 3k-10k range work well. You can also apply ESP32 ones to many pins in firmware with the **:pu** or **:pd** [pin attribute](https://github.com/bdring/FluidNC/wiki/FluidNC-Setting-Up-I-O-Pins#input-pin-attributes). It is a good practice to put these in your config file even if you have external ones, so people reading your file will know.
 
