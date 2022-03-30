@@ -4,11 +4,22 @@ The wiki is the repository for all documentation. We can always use help improvi
 
 ### Cloning the wiki
 
-If you want to add images or other files, you will need to clone the wiki. Cloning can be tricky. I use this method.
+If you want to add images or other files, you will need to clone the wiki. Cloning can be tricky. This method has worked well in a terminal program:
 
 ```
  git clone https://<your_username>@github.com/bdring/FluidNC.wiki.git
 ```
+
+### For Simple Suggestions
+
+Any GitHub wiki page can be easily changed to display its markdown formatting in your browser by adding `.md` to the end of the url. The url of this page becomes:
+
+    https://github.com/bdring/FluidNC/wiki/FluidNC-Wiki-Contribution.md
+
+Typing Enter will display the markdown by redirecting to:
+
+    https://raw.githubusercontent.com/wiki/bdring/FluidNC/FluidNC-Wiki-Contribution.md
+
 
 ### Other methods
 
