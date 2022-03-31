@@ -90,7 +90,7 @@ homing:
 
 ### Motor Keys for Homing
 
-The affects the specific motor doing the homing. It allows you to define different values for a 2 motor axes.
+These affect the specific motor doing the homing. It allows you to define different values for a 2 motor axes.
 
 <!-- 
   linked these to the locations found in 'Config-Item-Reference' 
